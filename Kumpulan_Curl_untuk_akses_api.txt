@@ -1,0 +1,47 @@
+// CURL UNTUK POST CUSTOMER
+curl -s -X POST "http://localhost:8080/api/v1/customers" -H "Content-Type: application/json" -d "{\"full_name\":\"Risjad Shidqi\",\"email\":\"mrisjad@gmail.com\",\"phone_number\":\"082112570672\"}" | jq
+
+// CURL UNTUK DELETE DATA CUSTOMERS
+curl -X DELETE "http://localhost:8080/api/v1/customers/8" -H "Content-Type: application/json"
+
+// CURL UNTUK GET DATA CUSTOMERS
+curl -s "http://localhost:8080/api/v1/customers" | jq
+
+// CURL UNTUK GET DATA CUSTOMER BY EMAIL
+curl -s -X GET "http://localhost:8080/api/v1/customers/search?email=siti.aminah@example.com" | jq
+
+// CURL UNTUK GET DATA CUSTOMER BY EMAIL
+curl -s -X GET "http://localhost:8080/api/v1/customers/search?email=mrisjads@gmail.com" | jq
+
+// CURL UNTUK POST VEHICLE
+curl -s -X POST "http://localhost:8080/api/v1/vehicles" -H "Content-Type: application/json" -d "{\"plate_number\":
+\"B1234XYZ\",\"brand\":\"Toyota\",\"model\":\"Avanza\",\"manufacturing_year\":2024}" | jq
+
+// CURL UNTUK POST DATA CREDIT APPLICATIONS
+curl -s -X POST "http://localhost:8080/api/v1/credit-applications" -H "Content-Type: application/json" -d "{"customerId": 1, "vehicleId": 1, "loanAmount": 18000000, "tenorMonth": 24}" | jq
+
+// CURL UNTUK GET DATA VEHICLE
+curl -s "http://localhost:8080/api/v1/vehicles" | jq
+
+// CURL UNTUK POST DATA CREDIT APPLICATIONS
+curl -s -X POST "http://localhost:8080/api/v1/credit-applications" -H "Content-Type: application/json" -d '{"customerId": 1, "vehicleId": 1, "loanAmount": 18000000, "tenorMonth": 24}' | jq
+
+// CURL UNTUK POST DATA CREDIT APPLICATIONS
+curl -s -X POST "http://localhost:8080/api/v1/credit-applications" -H "Content-Type: application/json" -d "{\"customerId\":1,\"vehicleId\":1,\"loanAmount\":18000000,\"tenorMonth\":24}" | jq
+
+// CURL UNTUK POST DATA CREDIT APPLICATIONS
+curl -s -X POST "http://localhost:8080/api/v1/credit-applications" -H "Content-Type: application/json" -d "{\"customerId\":3,\"vehicleId\":3,\"loanAmount\":20000000,\"tenorMonth\":24}" | jq
+
+
+// CURL UNTUK GET DATA CREDIT APPLICATION
+curl -s http://localhost:8080/api/v1/credit-applications | jq
+
+// CURL UNTUK POST DATA CREDIT APPLICATIONS BY STATSUS
+curl -s "http://localhost:8080/api/v1/credit-applications?status=SUBMITTED" | jq
+
+// CURL UNTUK POST DATA SUMMARY CREDIT APPLICATIONS
+curl -s "http://localhost:8080/api/v1/credit-applications/1/summary" | jq
+
+
+
+

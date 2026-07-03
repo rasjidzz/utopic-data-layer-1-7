@@ -1,0 +1,12 @@
+package com.risjad.springdemo.service;
+
+import com.risjad.springdemo.entity.Customer;
+
+import java.util.List;
+
+public interface CustomerService {
+    List<Customer> findAll();
+    List<Customer> findByFullNameBefore(String fullname);
+    List<Customer> findByFullNameAfter(String fullname);
+    Customer findById(Long Id);
+}

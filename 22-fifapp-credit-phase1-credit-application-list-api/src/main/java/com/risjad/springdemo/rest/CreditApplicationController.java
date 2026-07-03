@@ -1,0 +1,61 @@
+package com.risjad.springdemo.rest;
+
+import com.risjad.springdemo.common.ApiResponse;
+import com.risjad.springdemo.common.NotFoundException;
+import com.risjad.springdemo.dto.CreateCreditApplicationRequest;
+import com.risjad.springdemo.dto.CreditApplicationResponse;
+import com.risjad.springdemo.entity.Customer;
+import com.risjad.springdemo.service.CreditApplicationService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/credit-applications")
+@RequiredArgsConstructor
+public class CreditApplicationController {
+    private final CreditApplicationService creditApplicationService;
+
+    @GetMapping("/{creditApplicationId}")
+    public ResponseEntity<ApiResponse<CreditApplicationResponse>> getCreditApplication(@PathVariable Long creditApplicationId) {
+        CreditApplicationResponse creditApplication = creditApplicationService.getCreditApplicationById(
+                creditApplicationId
+        );
+
+        if (creditApplication == null) {
+            throw new NotFoundException( "Credit Appliction not found with id : " + creditApplicationId);
+        }
+        ApiResponse<CreditApplicationResponse> response = new ApiResponse<>(
+                200,
+                "Success get customer",
+                creditApplication);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping()
+    @ResponseStatus(HttpStatus.CREATED)
+    public CreditApplicationResponse addCreditApplication(@RequestBody CreateCreditApplicationRequest request) {
+        return creditApplicationService.createCreditApplication(request);
+    }
+
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<CreditApplicationResponse>>> getAll() {
+
+        List<CreditApplicationResponse> data =
+                creditApplicationService.getAllCreditApplications();
+
+        ApiResponse<List<CreditApplicationResponse>> response =
+                new ApiResponse<>(
+                        200,
+                        "Success get all credit applications",
+                        data);
+
+        return ResponseEntity.ok(response);
+    }
+
+}

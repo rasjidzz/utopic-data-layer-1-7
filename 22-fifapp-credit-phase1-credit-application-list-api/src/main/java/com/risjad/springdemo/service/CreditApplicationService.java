@@ -1,0 +1,12 @@
+package com.risjad.springdemo.service;
+
+import com.risjad.springdemo.dto.CreateCreditApplicationRequest;
+import com.risjad.springdemo.dto.CreditApplicationResponse;
+
+import java.util.List;
+
+public interface CreditApplicationService {
+    CreditApplicationResponse createCreditApplication(CreateCreditApplicationRequest request);
+    CreditApplicationResponse getCreditApplicationById(Long id);
+    List<CreditApplicationResponse> getAllCreditApplications();
+}

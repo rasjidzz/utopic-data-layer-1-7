@@ -1,0 +1,71 @@
+package com.risjad.springdemo.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.risjad.springdemo.ApiResponse;
+import com.risjad.springdemo.dto.CreateCustomerRequest;
+import com.risjad.springdemo.entity.Customer;
+import com.risjad.springdemo.service.CustomerService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@RestController
+@RequestMapping("/api/v1/customers")
+@RequiredArgsConstructor
+public class CustomerController {
+    private final CustomerService customerService;
+
+    @GetMapping("/test")
+    public String hello() {
+        return "Hellowwww";
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Customer>> getCustomerById(@PathVariable Long id) {
+
+        Customer customer = customerService.getCustomerById(id);
+
+        ApiResponse<Customer> response = new ApiResponse<>(
+                200,
+                "Success get customer",
+                customer);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping()
+    public ResponseEntity<ApiResponse<List<Customer>>> getAllCustomers() {
+
+        ApiResponse<List<Customer>> response = new ApiResponse<>(
+                200,
+                "Success get all customers",
+                customerService.getAllCustomers());
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping()
+    public ResponseEntity<ApiResponse<Customer>> postCustomer(@Valid @RequestBody CreateCustomerRequest customer) {
+
+        Customer saved = customerService.postCustomer(customer);
+
+        ApiResponse<Customer> response = new ApiResponse<>(
+                201,
+                "Customer created successfully",
+                saved);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
+    }
+
+}
